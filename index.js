@@ -16,22 +16,26 @@ const query = `{
   }
 }`;
 
+async function fetchMondayData(){
+  const response = await fetch("https://api.monday.com/v2", {
+  method: 'post',
+  headers: {
+    'content-type' : 'application/json',
+    'authorization' : process.env.MONDAY_API_KEY, 
+    'api-version' : process.env.API_VERSION
+  },
+  body: JSON.stringify({
+    'query': query
+  })
+});
+
+  return response.json();
+}
+
 (async () => {
   try{
-    const response = await fetch("https://api.monday.com/v2", {
-      method: 'post',
-      headers: {
-        'content-type' : 'application/json',
-        'authorization' : process.env.MONDAY_API_KEY, 
-        'api-version' : process.env.API_VERSION
-      },
-      body: JSON.stringify({
-        'query': query
-      })
-    });
     
-    const resp = await response.json();
-    
+    const resp = await fetchMondayData()   
     // Debug: log the full response to see what's being returned
     //console.log("Full response:", JSON.stringify(resp, null, 2));
     
