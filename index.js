@@ -2,7 +2,7 @@ import 'dotenv/config';
 
 const query = `{
   boards (ids:[5503319165]){
-    items_page(limit:3){
+    items_page{
       cursor
       items{
         column_values{
