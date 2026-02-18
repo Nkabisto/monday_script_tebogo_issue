@@ -1,6 +1,6 @@
 import 'dotenv/config';
 
-const query = `{
+const query1 = `{
   boards (ids:[5503319165]){
     items_page{
       cursor
@@ -16,7 +16,7 @@ const query = `{
   }
 }`;
 
-async function fetchMondayData(){
+async function fetchMondayData(query){
   const response = await fetch("https://api.monday.com/v2", {
   method: 'post',
   headers: {
@@ -35,7 +35,7 @@ async function fetchMondayData(){
 (async () => {
   try{
     
-    const resp = await fetchMondayData()   
+    const resp = await fetchMondayData(query1)   
     // Debug: log the full response to see what's being returned
     //console.log("Full response:", JSON.stringify(resp, null, 2));
     
