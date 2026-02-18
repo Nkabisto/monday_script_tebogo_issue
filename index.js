@@ -9,29 +9,41 @@ let query1 = `{
 
 let query = `{
   boards (ids:5503319165){
-    name
-    id
-    items_page{
+    items_page(limit:3){
+      cursor
       items{
-        name
-          column_values{
-            id
-            text
+        column_values{
+          text
+          column{
+            title
           }
         }
       }
     }
+  }
 }`
 
-fetch("https://api.monday.com/v2", {
+const resp = fetch("https://api.monday.com/v2", {
   method: 'post',
   headers: {
     'Content-Type' : 'application/json',
-    'Authorization' : process.env.MONDAY_API_KEY 
+    'Authorization' : process.env.MONDAY_API_KEY, 
+    'API-Version' : process.env.API_VERSION
   },
   body: JSON.stringify({
     'query': query
   })
 })
   .then(res=>res.json())
-  .then(res=>console.log(JSON.stringify(res, null, 2)));
+  .catch(err => console.error(err));
+
+const board = resp.data.boards[0];
+const cursor = board.items_page.cursor;
+console.log("cursor:", cursor);
+
+// Extract "DAS Number" for each line
+const dasNumber = board.items_page.items.map(item =>{
+  const dasColumn = item.column_values.find(col => col.column.title === "DAS Number");
+  return dasColumn ? dasColumn.text : null;
+});
+
